@@ -1,0 +1,43 @@
+@import 'tailwindcss';
+@plugin '@tailwindcss/forms';
+@plugin '@tailwindcss/typography';
+
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300..700;1,300..700&display=swap');
+
+@layer base {
+  button {
+    cursor: pointer;
+  }
+  
+  button:disabled {
+    cursor: not-allowed;
+  }
+}
+
+.linelink {
+    position: relative;
+    text-decoration: none;
+    font-weight: 600;
+    opacity: 0.4;
+    transition: opacity 0.4s ease;
+}
+
+.linelink:hover {
+    opacity: 1;
+}
+
+.linelink::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 1px;
+    bottom: -2px;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: purple;
+    transition: width 0.4s ease;
+  }
+
+.linelink:hover::after {
+    width: 100%;
+  }
